@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tastly - Sign Up</title>
+    <style>
+        /* CSS ini sama persis dengan index.html untuk menjaga konsistensi UI */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* Background gradasi yang lebih halus */
+            background: linear-gradient(135deg, #2b0055, #000000);
+            color: white;
+        }
+
+        /* Container kaca (Glassmorphism) */
+        .signup-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 40px;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        .title {
+            font-size: 36px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            background: -webkit-linear-gradient(#a389ff, #fff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            font-size: 16px;
+            color: #ccc;
+            margin-bottom: 30px;
+        }
+
+        /* Style Input yang lebih rapi */
+        .input-group {
+            margin-bottom: 20px;
+            text-align: left;
+            position: relative;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: #ddd;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px 15px;
+            padding-right: 45px; /* Ruang untuk icon mata */
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            background: rgba(0, 0, 0, 0.3);
+            color: white;
+            font-size: 16px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .input-group input:focus {
+            border-color: #8c52ff;
+            background: rgba(0, 0, 0, 0.5);
+            box-shadow: 0 0 8px rgba(140, 82, 255, 0.3);
+        }
+
+        /* Tombol mata password */
+        .toggle-password {
+            position: absolute;
+            right: 15px;
+            top: 40px; /* Disesuaikan dengan posisi input */
+            width: 20px;
+            height: 20px;
+            background: url("../image/eye_close.png") center/contain no-repeat;
+            cursor: pointer;
+            border: none;
+            opacity: 0.7;
+            transition: opacity 0.2s;
+        }
+        
+        .toggle-password:hover {
+            opacity: 1;
+        }
+
+        /* Tombol Aksi */
+        .btn-primary {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(90deg, #6200ff, #8c52ff);
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(98, 0, 255, 0.4);
+        }
+
+        .link-text {
+            margin-top: 20px;
+            font-size: 14px;
+            color: #bbb;
+        }
+
+        .link-text a {
+            color: #a389ff;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .link-text a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="signup-card">
+        <div class="title">Tastly</div>
+        <div class="subtitle">Join us and find your next favorite food! 🍜</div>
+
+        <div class="input-wrapper">
+            
+            <div class="input-group">
+                <label>Email</label>
+                <input type="text" placeholder="Enter your email">
+            </div>
+
+            <div class="input-group">
+                <label>Username</label>
+                <input type="text" placeholder="Choose a username">
+            </div>
+
+            <div class="input-group">
+                <label>Password</label>
+                <input id="password" type="password" placeholder="Create a password">
+                <button type="button" class="toggle-password" id="toggleBtn" onclick="togglePassword('password', 'toggleBtn')"></button>
+            </div>
+
+            <div class="input-group">
+                <label>Confirm Password</label>
+                <input id="confirmPassword" type="password" placeholder="Repeat your password">
+                <button type="button" class="toggle-password" id="toggleBtns" onclick="togglePassword('confirmPassword', 'toggleBtns')"></button>
+            </div>
+
+            <a href="home.html" class="btn-primary" style="margin-top: 10px;">Sign Up</a>
+            
+            <div class="link-text">
+                Already have an account? <a href="index.html">Login</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Fungsi diubah agar bisa digunakan untuk kedua kolom password
+        function togglePassword(inputId, buttonId) {
+            const passwordInput = document.getElementById(inputId);
+            const toggleBtn = document.getElementById(buttonId);
+    
+            const isPassword = passwordInput.type === "password";
+            passwordInput.type = isPassword ? "text" : "password";
+    
+            // Mengubah icon mata
+            toggleBtn.style.backgroundImage = isPassword
+                ? 'url("../image/eye.png")'
+                : 'url("../image/eye_close.png")';
+        }
+    </script>
+</body>
+</html>
